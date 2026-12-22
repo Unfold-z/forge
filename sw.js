@@ -1,11 +1,11 @@
-const version='forge-v140'
+const version='forge-v150'
 const scope=new URL(self.registration.scope)
 const path=n=>new URL(n,scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  for(const name of ['./','./manifest.webmanifest','./icon.png']){
  const response=await fetch(path(name),{cache:'reload',redirect:'error'})
- if(!response.ok||name==='./'&&!(await response.clone().text()).includes('FORGE 1.4.0'))throw Error('Invalid shell')
+ if(!response.ok||name==='./'&&!(await response.clone().text()).includes('FORGE 1.5.0'))throw Error('Invalid shell')
  await cache.put(path(name),response)
  }
  await self.skipWaiting()
