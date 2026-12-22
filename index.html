@@ -1,0 +1,681 @@
+<!doctype html><html lang=zh-TW><meta charset=utf-8><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#ffffff"><meta name=color-scheme content="light"><title>FORGE 1.4.0 • 訓練日誌</title><link rel=manifest href="./manifest.webmanifest"><link rel=apple-touch-icon href="./icon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:550px;background:#0b0e10;color:#f5f6f6;font:16px -apple-system,BlinkMacSystemFont,"Microsoft JhengHei",sans-serif;padding:24px 18px 130px;--g:#c1f960;--b:#85d9ff}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}header{margin-bottom:24px}strong{font:italic 950 25px Arial;letter-spacing:-1px}strong i{color:var(--g)}small,p,label{color:#a7b1b6;font-size:13px;line-height:1.65}h1{font-size:27px;margin:8px 0 18px}h2{font-size:18px;margin:22px 0 12px}section,article{padding:16px;border:1px solid #292f33;border-radius:21px;background:#171c20;margin:12px 0}article{background:radial-gradient(ellipse at 100% 0,#34432b,transparent 75%),#191f20;padding:21px}button,input,a{border:0;border-radius:13px;padding:12px 13px;font:inherit;font-weight:600;color:inherit;background:#232a2f;min-height:44px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}input{width:100%;min-width:0;background:#0e1215;text-align:center}a{display:block;color:var(--b);text-decoration:none}button.on,.cta{background:var(--g);color:#101705}.cta{width:100%;padding:16px;margin-top:14px;font-size:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid button{text-align:left;padding:16px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chips button{font-size:14px}em{font:700 11px Arial;letter-spacing:2px;color:var(--g)}b{font-variant-numeric:tabular-nums}big{display:block;font:700 27px Arial;margin-top:4px}.ring{border-radius:50%;width:117px;height:117px;background:conic-gradient(var(--g) var(--pct),#414b42 0);padding:8px;flex:none;transform:rotate(-45deg)}.ring div{height:100%;display:grid;place-content:center;text-align:center;border-radius:50%;background:#1b2220;transform:rotate(45deg)}.ring big{font-size:34px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,550px);background:#13181bf7;border-top:1px solid #30363b;padding:9px 14px calc(12px + env(safe-area-inset-bottom));z-index:2}nav button{background:none;font-size:12px;color:#9da6ac;padding:6px 10px}nav svg{display:block;margin:0 auto 5px}nav .mid{background:var(--g);color:#111;border-radius:18px;width:56px;height:52px}nav .mid svg{margin:auto}.green,.active{color:var(--g)}.blue{color:var(--b)}.muted{background:transparent;color:#abb6be;font-size:14px}.wide{width:100%;margin:5px 0;text-align:left}.done{opacity:.65}.done input{color:var(--g)}.timer{position:sticky;top:4px;background:#243326;border-color:#617946;z-index:1}.bar{height:6px;background:#374047;border-radius:8px;margin-top:12px}.bar div{height:100%;background:var(--g);border-radius:8px}summary{cursor:pointer;padding:10px 0}hr{border:none;border-top:1px solid #30383d;margin:16px 0}.row>*{min-width:0}.row button{flex-shrink:0}.row input{flex:1}article .row{gap:4px}#clock{font:700 22px monospace}
+.load{flex:2.5;gap:4px;margin:6px 0}.load button{padding:0;width:34px}.load input{padding:4px;max-width:105px}.load input::placeholder{font-size:12px}.row input{padding-inline:2px}section .row{gap:5px}.anatomy{background:radial-gradient(ellipse,#202e32,#101619);border-radius:20px;display:flex;justify-content:center;margin:15px 0;padding:12px}details img{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:14px;margin:10px auto}details input{margin-bottom:10px}details label{display:block}.upload,.mini{display:inline-block;background:#28343a;padding:12px;border-radius:12px;margin:5px;color:var(--b);font-size:14px}select{background:#172126;color:white;font:600 16px sans-serif;border:none;padding:14px;border-radius:12px;flex:1}.timer{display:flex;flex-wrap:wrap;justify-content:center;background:#172321;padding:10px}.dial{background:conic-gradient(var(--g) var(--left,100%),#41524a 0);padding:6px;border-radius:100%}#rest{display:grid;place-items:center;width:90px;height:90px;background:#12201c;border-radius:100%;font:700 26px monospace}.timer button{padding:9px}.history{border-left:3px solid var(--b);padding-left:10px;margin:10px 0}.history p{margin:3px;color:#ceebfe}summary{font-weight:650}input[hidden]{display:none}.anatomy svg{max-width:168px}section{overflow-wrap:anywhere}.anatomy{display:block;padding:12px 6px 10px;background:radial-gradient(ellipse at 50% 37%,#26343d,#10171d 74%);border:1px solid #27323a}.anatomy svg{display:block;margin:auto;max-width:390px;height:auto;touch-action:manipulation}.views{display:flex;justify-content:space-around;color:#a0b1bd;font-size:12px;letter-spacing:3px;padding:8px 0}.anatomy [data-muscle]:hover{filter:brightness(1.16)}body{--g:#a4f6cc;--b:#93ccff;background:radial-gradient(ellipse 440px 330px at 65% -70px,#2e294b,transparent),#0d101a;color:#f6f5ff;padding-top:18px}header{margin:4px 0 29px}header:after{content:'TRAINING   /   LOG';font:600 10px Arial;letter-spacing:2px;color:#acaac7}strong{font-size:24px}h1{letter-spacing:-.8px;font-size:27px;line-height:1.32}em{color:#baaaff}small,label,p{color:#adb5cb}section,article{background:#191e2e;border:1px solid #2c3349;box-shadow:0 10px 28px #04051624;border-radius:24px}article{background:radial-gradient(ellipse at 85% 0,#473b71,transparent 67%),linear-gradient(125deg,#232b44,#171c2e)}.ring{background:conic-gradient(#bcafff,#76deeb var(--pct),#68618a80 0)}.ring div{background:#24253c}hr{border-color:#ffffff1c}.grid{gap:12px}.grid button{background:linear-gradient(125deg,#273246,#192538);border:1px solid #374560;padding:18px;border-radius:19px;font-size:18px}.grid button:nth-child(3n+1){background:linear-gradient(125deg,#393059,#231e3a);border-color:#473d68}.grid button:nth-child(3n+2){background:linear-gradient(125deg,#193d41,#182934);border-color:#2f4e54}.grid em{display:inline-block;margin-bottom:14px;color:#a0cdff}.grid button:nth-child(3n+1) em{color:#d5c1ff}.grid button:nth-child(3n+2) em{color:#94f1ce}nav{background:#151929f5;border-color:#353a55;backdrop-filter:blur(18px)}nav .mid,.cta{background:linear-gradient(105deg,#9bf4c8,#8ce4ef);color:#0a2228;box-shadow:0 6px 22px #6df6cd16}.cta{font-size:18px;border-radius:18px;min-height:58px}button,input,select{background:#262d42;color:#eeefff}button{border-radius:14px}.anatomy{background:radial-gradient(ellipse at 50% 40%,#363f61,#181d30 78%);border-color:#343c58}.anatomy svg{max-width:330px}summary{font-size:15px;padding:16px 0;list-style:none}summary:after{content:'＋';float:right;color:#aaa8d9}details[open]>summary:after{content:'−'}summary::-webkit-details-marker{display:none}.queue summary:after{content:none}.queue summary span{float:right;color:var(--g)}.prep summary{font-size:19px}.prep .chips button{padding:8px;font-size:13px}.launch{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));background:#0d101ae6;z-index:3;padding:0 0 10px}.live header,.live nav{display:none}.live{padding:calc(8px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 420px 260px at 80% 0,#30274a,transparent),#0d101a}.live main>details{border-bottom:1px solid #ffffff18}.topline{height:52px}.topline .muted{padding-left:0}.topline #clock{font:600 16px Arial;color:#eaeafa;font-variant-numeric:tabular-nums}.pause{background:#ffffff0e;color:#d2c5ff;font-size:14px}.live h1{margin:21px 0 10px;font-size:31px}.tag{color:#c5baff;background:#b69dff20;padding:6px 12px;border-radius:40px;font-size:13px}.activeSet{padding:20px;background:radial-gradient(ellipse at 100% 0,#39385b,transparent 60%),#1a2032}.activeSet b{font-size:20px}.segments{display:flex;gap:6px;margin:14px 0 20px}.segments i{flex:1;height:6px;background:#444c67;border-radius:8px}.segments .filled{background:var(--g)}.segments .current{background:#b8a0ff;box-shadow:0 0 14px #bc9dff50}.stepper{margin:15px 0}.stepper label{display:block;color:#c0c6de;font-size:14px}.stepper button{width:52px;height:52px;background:#333d57;font-size:26px;font-weight:400;border-radius:17px}.stepper button:last-child{color:var(--g);background:#275052}.stepper input{background:none;font:700 45px/1.2 Arial;letter-spacing:-2px;padding:5px 0;appearance:textfield}.stepper input::placeholder{font-size:18px;letter-spacing:0;color:#bcacd9}.stepper input::-webkit-inner-spin-button{display:none}.primary{text-align:center}.primary .cta{margin:3px 0 7px}.primary small{display:block;margin-bottom:10px}.relax{text-align:center;background:radial-gradient(ellipse at 50% 35%,#393760,#191e32 72%);padding:24px}.relax em{font-size:18px}.relax .dial{width:184px;height:184px;display:grid;place-items:center;margin:24px auto;background:conic-gradient(#cbb3ff,#81dfef var(--left,100%),#494964 0)}.relax #rest{width:166px;height:166px;background:#20253e;font:700 46px Arial;font-variant-numeric:tabular-nums}.relax .row{justify-content:center}.finished{padding:26px 18px;margin-top:26px}.finished em{color:var(--g);font-size:17px}.finished p{font-size:16px}.history{background:#21293e;padding:13px}.live .muted{color:#b9bfd7}.live details[open]{padding-bottom:12px}@media(max-width:365px){.stepper input{font-size:34px}.stepper button{width:43px;height:46px}.activeSet{padding:14px}.live h1{font-size:26px}}
+html{color-scheme:light;--ink:#171719;--sub:#606065;--accent:#242427;--paper:#fff;--panel:rgba(255,255,255,.63);--hair:rgba(255,255,255,.96);--line:#19191b18;--soft:#ffffff9c;--button:#0662bf;--track:#e8e8eb;--tint:#ffffff80;--shadow:0 0 0 1px #1414160a,0 5px 22px #14141608,0 2px 5px #14141604}
+html{min-height:100%;background:linear-gradient(165deg,#fff 12%,#f4f4f4 63%,#fff);background-attachment:fixed}
+body,body.live{--g:var(--accent);--b:var(--accent);color:var(--ink);background:transparent;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+header:after{content:"訓練日誌";letter-spacing:1px;color:var(--sub)}strong{font-style:normal}em,.green,.blue,.active,.queue summary span{color:var(--accent)}small,p,label,.muted,.live .muted,.views,.stepper label{color:var(--sub)}
+button,input,select,a,.upload,.mini{background:var(--soft);color:var(--accent);box-shadow:none}input,select{color:var(--ink)}button{transition:transform .14s,background-color .2s}.muted{background:transparent}button.on,button.cta,nav .mid{color:white;background:var(--button);box-shadow:none}button.cta{font-size:18px;letter-spacing:.4px;border-radius:19px;font-weight:600}section,article,.activeSet,.finished,.anatomy,.slab,.grid button:nth-child(n),nav,.launch,.history{background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
+nav{background:color-mix(in srgb,var(--paper) 68%,transparent);border-radius:28px 28px 0 0}nav button{color:var(--sub)}nav .active{color:var(--accent)}.launch{background:none;border:0;box-shadow:none;padding:6px;bottom:calc(82px + env(safe-area-inset-bottom))}.launch button{margin:0}.grid button:nth-child(n){color:var(--ink)}.grid button:nth-child(n) em{color:var(--accent)}.ring{background:conic-gradient(var(--accent) var(--pct),var(--track) 0)}.ring div{background:var(--paper)}hr,.live main>details,.extras>details{border-color:var(--line)}.bar{background:var(--track)}summary:after{color:var(--accent)}summary{cursor:pointer}details>summary{list-style:none}
+.live{padding-inline:clamp(16px,4.8vw,24px);padding-top:calc(12px + env(safe-area-inset-top))}.stage{min-height:calc(100svh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding-bottom:12px}.topline{height:48px}.topline button,.topline .muted{border-radius:50%;width:46px;height:46px;background:var(--tint);border:1px solid var(--hair);color:var(--ink);display:grid;place-items:center;padding:0}.topline small,.topline #clock{font:500 16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
+.flow{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:14px 0}.live .flow h1{font-size:clamp(29px,8.5vw,38px);margin:0 0 4px;font-weight:750;letter-spacing:-1px}.flow .lead{padding-inline:8px}.lead span{font-size:18px;color:var(--sub)}.segments{max-width:150px;margin:14px 0 0}.segments i{background:var(--line);height:6px}.segments .filled{background:var(--accent)}.segments .current{background:#7fbaff;box-shadow:none}
+.live .activeSet{margin:0;padding:0 17px;border-radius:30px}.stepper{text-align:center;padding:clamp(13px,2.6svh,25px) 0;margin:0}.stepper+.stepper{border-top:1px solid var(--line)}.stepper label{font-size:17px;font-weight:550}.stepper .row{margin:5px 0}.stepper .row button,.stepper .row button:last-child{color:var(--accent);background:var(--soft);border-radius:50%;height:clamp(44px,14vw,59px);width:clamp(44px,14vw,59px);padding:0;line-height:1;font-size:32px}.stepper input{font:650 clamp(42px,14vw,68px)/1.25 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);padding:0;letter-spacing:-1.6px}.stepper input::placeholder{color:var(--accent);font-size:17px}.flow .note,.primary small{font-size:15px;text-align:center;line-height:1.45}.primary small{margin:6px 0}.primary button.cta{height:clamp(54px,7.7svh,68px);margin:0;font-size:19px}.extras{border-top:1px solid var(--line);margin-top:10px}.extras>details{border-bottom:1px solid var(--line)}.extras>.muted{display:block;margin:auto;color:var(--accent)}
+.restview{text-align:center}.clockface{width:min(62vw,32svh,270px);aspect-ratio:1;margin:0 auto;position:relative;display:grid;place-items:center}.clockface svg{width:100%;height:100%;position:absolute;inset:0;transform:rotate(-90deg)}.clockface b{font:600 clamp(40px,12vw,59px) Arial;letter-spacing:-2px}.offsets{justify-content:center;gap:24px}.offsets button{border-radius:28px;min-width:108px;font-size:17px}.slab{text-align:center;padding:17px 14px}.slab b{font-size:18px}.slab small{display:block;font-size:16px;margin-top:5px}.checkdot{display:grid;place-items:center;background:var(--button);border-radius:50%;color:white;width:48px;height:48px;margin:0 auto 12px;font-size:28px}.recap{padding-block:5px}.recap .row{padding:16px 5px}.recap .row+.row{border-top:1px solid var(--line)}.recap i{font-style:normal;color:var(--accent)}.next strong{display:block;font-size:28px;letter-spacing:0;margin:7px 0}.center{text-align:center}.more{color:var(--accent);background:transparent;font-size:16px}
+@media(max-height:710px){.flow{padding:9px 0;gap:8px}.stepper{padding:8px 0}.stepper input{font-size:43px}.clockface{width:28svh}.slab{padding:10px}.recap .row{padding:10px 2px}.live .flow h1{font-size:28px}.segments{margin-top:7px}}
+@media(prefers-reduced-motion:no-preference){.enter{animation:appear .24s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}}
+body button:not(.cta,.on,.mid,.muted,.more,.mapTap),.live .stepper .row button,.live .topline button,.upload,.mini,a,section input{background:rgba(255,255,255,.62);color:var(--ink);border:1px solid #17171914;box-shadow:0 2px 6px #00000007,inset 0 1px 0 #fff}
+body nav button:not(.mid){background:transparent;border:0;box-shadow:none;color:var(--sub)}
+body nav button.active:not(.mid){color:var(--button)}
+body .grid button:nth-child(n){background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow)}
+body .muted,body .more{background:transparent;box-shadow:none}
+body .stepper input{background:transparent;border:0;box-shadow:none;color:var(--ink)}
+body .segments .filled,.bar div{background:var(--button)}
+body .segments .current{background:#89bbef}
+body .ring{background:conic-gradient(var(--button) var(--pct),var(--track) 0)}
+body .slab,body .live .activeSet,body article,body section,body nav,.live .activeSet,.live .topline button{backdrop-filter:blur(26px) saturate(115%);-webkit-backdrop-filter:blur(26px) saturate(115%)}
+body .cta:active{opacity:.86}
+body .stepper .row button:active{background:#ededed}
+body .queue summary span,.more,.grid button:nth-child(n) em{color:#55555a}
+body .stepper input::placeholder{color:#65656a}
+
+html{background:#f6f7f9;--ink:#121419;--sub:#474c54;--button:#0562c6;--paper:#fafbfc;--track:#141c3017;--panel:#ffffff38;--glaze:linear-gradient(134deg,#ffffff87,#ffffff28 35%,#ffffff14 63%,#ffffff62),#ffffff2e;--edge:inset 1px 1.3px 1px #fff,inset -1px -1.2px 1px #ffffffb8,inset 0 -2px 6px #737f901c,inset 0 5px 10px #ffffff68,0 1px 1px #1b263514,0 7px 24px #1e263b12,0 2px 5px #17253e08}
+.pearl{position:fixed;inset:0;margin:auto;width:min(100%,650px);pointer-events:none;z-index:-1;overflow:hidden}
+@media(min-width:651px){.pearl{mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}}
+body{isolation:isolate}
+body section,body article,.live .activeSet,body .slab,body .grid button:nth-child(n),body .anatomy,body .history,body nav{
+ background:var(--glaze);border:1px solid #ffffff68;border-top-color:#fffffff2;border-left-color:#ffffffc7;box-shadow:var(--edge);border-radius:28px;
+ -webkit-backdrop-filter:blur(13px) saturate(146%) brightness(1.02);backdrop-filter:blur(13px) saturate(146%) brightness(1.02)}
+body main>article,.live .activeSet,body .slab{border-radius:34px;background:radial-gradient(ellipse 85% 47% at 10% 0%,#ffffffad,transparent),var(--glaze)}
+body .grid button:nth-child(n){border-radius:23px}
+body button:not(.cta,.on,.mid,.muted,.more,.mapTap):not(nav button):not(.grid button),.live .topline button,.live .topline .muted,.live .stepper .row button:last-child,body .upload,body .mini,body a{
+ background:radial-gradient(ellipse 95% 55% at 38% 5%,#ffffffed,transparent 85%),linear-gradient(146deg,#ffffff7a,#b8c3cf40 65%,#ffffffad);
+ color:var(--ink);border:1px solid #ffffff98;box-shadow:inset 1px 1px 1px #fff,inset -1px -1px 1px #ffffffd9,inset 0 -3px 7px #6e819623,0 3px 8px #0b16251c,0 1px 2px #131f3012;
+ -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.live .activeSet .stepper .row button{font-weight:400;font-size:32px}
+body .stepper+.stepper{border-top:1px solid #45526729;box-shadow:inset 0 1px #ffffffad}
+body .ring div{background:linear-gradient(145deg,#fff,#e8ebf0);box-shadow:var(--edge)}
+body nav{bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 26px),512px);padding:6px 8px;gap:2px;border-radius:50px;background:linear-gradient(160deg,#ffffffa8,#ffffff4f),#f9fafb54;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);z-index:5}
+body nav button:not(.mid){padding:7px 0;flex:1;border-radius:32px}body nav button.active:not(.mid){color:#075bb5;background:#d9e0eb69;box-shadow:inset 0 1px 2px #363e4c1f,0 1px 1px #fff}
+body button.cta,body nav button.mid,body button.on{color:white;border:1px solid #075dbc77;background:linear-gradient(178deg,#318afa,#0566ce 55%,#0059bd);box-shadow:inset 0 1.5px 1px #ffffff9e,inset 1px 0 1.5px #ffffff75,inset -1px -1.5px 2px #9bdcff99,0 5px 14px #0358b82b;text-shadow:0 1px 1px #003f7d42}
+body button.cta{border-radius:36px}body nav button.mid{border-radius:50%;width:49px;height:49px}
+body .launch{bottom:calc(90px + env(safe-area-inset-bottom));border-radius:40px;backdrop-filter:none;-webkit-backdrop-filter:none}
+body .clockface{border-radius:50%;background:var(--glaze);box-shadow:var(--edge);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px)}
+body .clockface svg{transform:rotate(-90deg) scale(.92)}
+body .clockface b{font-size:clamp(32px,10vw,50px)}
+body button:active{transform:scale(.955);filter:brightness(.96)}
+body button:focus-visible{outline:3px solid #0671da;outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){.pearl{display:none}body{--glaze:#fff}body nav{background:#fff}}
+
+.target{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,31vw,145px);align-items:center;gap:5px}
+.live .target .lead{padding:0 0 0 3px}
+.live .target .lead h1{font-size:clamp(23px,6.5vw,31px);line-height:1.16;letter-spacing:-.6px}
+.live .target .lead span{font-size:16px}.target .segments{margin:8px 0 10px}
+.key{font-size:13px;line-height:1.55;color:#333c46;margin-top:9px}
+.key div{display:flex;align-items:baseline;gap:5px;text-align:left}
+.key b{font-weight:600;flex:none;color:#0055ac}.key div+div b{color:#9f4600}
+.key i{width:8px;height:8px;border-radius:50%;background:#0068da;flex:none}
+.key div+div i{background:#ed791d}
+body .target button.mapTap,body .target button.mapTap:active{display:block;width:100%;padding:0;appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none}
+.target .mapTap svg{display:block;margin:auto;width:100%;height:clamp(100px,16svh,148px);overflow:visible}
+body .anatomy,body #muscleView .anatomy{padding:0;background:transparent;box-shadow:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
+#muscleView{color:#14181d;background:#f9fbfe;border:1px solid white;border-radius:30px;width:min(90vw,390px);padding:18px 22px;max-height:90svh}
+#muscleView::backdrop{background:#121c3066;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#muscleView svg{height:46svh;max-height:390px}#muscleView h2{margin:0}#muscleView .key{font-size:16px}
+@media(max-height:760px){.target .key{font-size:12px;line-height:1.4}.live .target .lead h1{font-size:22px}.live .activeSet .stepper{padding:8px 0}.live .flow{gap:8px;padding:9px 0}.live .stepper input{font-size:40px}}
+
+.live .target{grid-template-columns:minmax(0,1fr) min(43%,195px);gap:2px}
+.live .target .mapTap svg{height:clamp(140px,21svh,211px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 81%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 81%,transparent)}
+.target .mapTap .focusFigure{transform-box:view-box;transform-origin:center!important}
+@media(prefers-reduced-motion:no-preference){.focusChanged .mapTap .focusFigure{animation:focusIn .56s cubic-bezier(.18,.76,.26,1) both}}
+@keyframes focusIn{from{transform:scale(.56);opacity:.55}to{transform:scale(1);opacity:1}}
+@media(max-height:730px){.live .target .mapTap svg{height:clamp(120px,20svh,148px)}}
+@media(max-width:360px){.live .target .lead h1{font-size:21px}.live .target .lead span{font-size:14px}.target .key{font-size:11px}}
+.sync input:not([hidden]){display:block;background:#ffffffb3;color:#151822;margin:6px 0 12px;text-align:left;padding:10px}.sync h2{margin:0 0 12px}.sync label.upload{margin:0}.sync label.upload input{display:none}.sync p{overflow-wrap:anywhere}#syncPill{font-size:12px;font-weight:500;color:#474c54}</style>
+<div class="pearl" aria-hidden="true">
+<svg width="100%" height="100%" viewBox="0 0 420 890" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="silk" x1="0" x2=".84" y1=".1" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#f1f3f6"/><stop offset=".74" stop-color="#e6e9ed"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="fold" x1=".3" y1=".12" x2=".72" y2=".89"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff"/><stop offset=".61" stop-color="#edf0f3"/><stop offset=".82" stop-color="#c1c8d1"/><stop offset="1" stop-color="#f9fafb"/></linearGradient>
+<radialGradient id="lens" cx=".42" cy=".38" r=".66"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".65" stop-color="#fff" stop-opacity=".65"/><stop offset=".84" stop-color="#d8dee4"/><stop offset=".95" stop-color="#b3becb" stop-opacity=".72"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="420" height="890" fill="url(#silk)"/>
+<ellipse cx="301" cy="58" rx="222" ry="243" fill="url(#lens)" transform="rotate(38 301 58)" opacity=".72"/>
+<path d="M-40 505C107 298 257 535 471 147" fill="none" stroke="#949fae" stroke-width="38" opacity=".42" filter="url(#haze)"/>
+<path d="M-10 490C126 281 264 535 450 151V910H-10Z" fill="url(#fold)" stroke="white" stroke-width="2"/>
+<ellipse cx="55" cy="757" rx="321" ry="248" transform="rotate(-36 55 757)" fill="url(#lens)" stroke="#fff" stroke-width="2"/>
+<path d="M-35 852C148 773 196 475 470 510V900H-35Z" fill="url(#fold)" stroke="white" stroke-width="2"/>
+</svg></div><header><strong><i>///</i> FORGE</strong></header><main></main><dialog id="muscleView" aria-label="肌群位置"></dialog><nav></nav>
+<script>
+const $=s=>document.querySelector(s),now=()=>Date.now(),day=86400000,save=()=>persist()
+let d=JSON.parse(localStorage.forge||'null')||{logs:[],weights:[],likes:{},notes:{},templates:[]},page='首頁',mode='智慧推薦',mins=0,parts=[],filter='全部',swap=-1,back='課表',knee=false,tired=false,cycle=0
+const groups='胸 背 肩 二頭 三頭 股四頭 臀 腿後 小腿 核心 有氧'.split(' '),db=[]
+;[
+'坐姿胸推|把手對齊胸口，背貼靠墊，推開再慢慢收回。/蝴蝶夾胸|手肘微彎，沿弧線向胸前合攏。/上斜胸推機|握把對齊上胸，順軌道推出。/啞鈴臥推|平躺，雙手從胸側向上推。',
+'高位下拉|固定大腿，手肘往下帶，拉至上胸。/坐姿划船|挺胸，肘往後帶，避免後仰。/胸靠划船機|胸口靠墊，將握把拉向下肋。/直臂下拉|肘微彎，將滑輪把手拉到大腿前。',
+'機械肩推|握把約肩高，背貼墊向上推。/反向飛鳥機|面向靠墊，手臂向兩側打開。/啞鈴側平舉|雙手微彎，向兩側抬至舒適高度。/啞鈴肩推|坐穩，從肩側向上推，避免拱腰。',
+'機械彎舉|上臂貼墊，彎曲手肘。/啞鈴彎舉|掌心朝前，雙肘靠身體，避免借力。/啞鈴槌式彎舉|掌心相對，雙手同步彎舉。/滑輪彎舉|使用低滑輪，上臂保持穩定。',
+'滑輪繩索下壓|肘靠身側，伸直手臂再回放。/機械三頭伸展|對齊肘部轉軸，緩慢伸肘。/直桿下壓|雙肘固定，直桿下壓至大腿前。',
+'坐姿腿推|腳掌貼穩，膝蓋朝腳尖方向，在無痛範圍推動。/腿伸展機|膝對齊轉軸，輕阻力緩慢伸膝。/斜式腿推|臀部貼穩，控制下放幅度。',
+'髖外展機|背貼穩，雙膝向外推開。/臀推機|固定髖墊，臀部發力，避免腰部過伸。/臀部後踢機|穩住骨盆，單腳向後推，左右輪替。',
+'坐姿腿後勾|對齊膝關節轉軸，腳跟往下收。/俯臥腿後勾|髖貼墊，腳跟向臀部帶。',
+'坐姿提踵|前腳掌踩穩，慢慢抬起腳跟。/站姿提踵機|保持身體直立，用腳掌推起。',
+'腹部捲曲機|吐氣時將肋骨向骨盆靠近。/滑輪抗旋轉推|側身站穩，雙手向前推，軀幹不旋轉。/滑輪捲腹|保持髖部穩定，用腹部帶動捲曲。',
+'臥式腳踏車|先用低阻力，踩到底時膝略彎。/固定式腳踏車|調整座高，從輕阻力開始。/滑步機|雙腳踩穩，保持平順節奏。/平地快走|坡度設為零，從舒適速度開始。/爬坡快走|先確認平地走路無痛。/樓梯機|低速開始，腳掌踩穩。/跑步|僅供手動備選。膝痛時停止跑步。'
+].forEach((s,i)=>s.split('/').forEach(x=>{let [n,t]=x.split('|');db.push({n,t,g:groups[i],c:i===10,pair:n.includes('啞鈴')})}))
+const ex=n=>db.find(x=>x.n===n),btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}</button>`,go=p=>{openGuide=-1;page=p;render();scrollTo(0,0)},esc=x=>String(x||'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),weight=()=>d.weights.at(-1)?.kg||0,fmt=x=>new Date(x).toLocaleDateString('zh-TW'),chips=(a,v,f)=>'<div class=chips>'+a.map(x=>btn(x,f(x),v===x||Array.isArray(v)&&v.includes(x)?'on':'')).join('')+'</div>',stat=(v,t)=>'<div><big>'+v+'</big><small>'+t+'</small></div>',bar=p=>'<div class=bar><div style="width:'+Math.min(100,p)+'%"></div></div>',total=(a,k)=>a.reduce((s,x)=>s+x[k],0),recent=n=>d.logs.filter(x=>now()-x.date<n*day),history=n=>d.logs.flatMap(l=>l.items).find(x=>x.n===n),setof=n=>history(n)?.sets.at(-1),activity=()=>d.work?.start?'訓練':d.work?'課表':'選擇'
+function choose(m){if(d.work)return go(activity());mode=m;go('選擇')}
+const modes=['智慧推薦','全身','上半身','下半身','自選肌群','純有氧','自由訓練']
+function home(){let l=recent(30),count=d.logs.length,target=[1,10,25,50,100].find(n=>n>count)||Math.ceil((count+1)/100)*100
+return `<em>TRAINING OVERVIEW</em><h1>今天想練哪裡？</h1><small id=syncPill onclick="go('個人')">${esc(statusLine())}</small><article><div class=row><div><em>LAST 30 DAYS</em><h2 style="margin:8px 0">近 30 天</h2><small>${count?'上次訓練 · '+fmt(d.logs[0].date):'隨時開始第一場訓練'}</small></div><div class=ring style="--pct:${100*count/target}%"><div><big>${count}</big><small>累積 / ${target} 次</small></div></div></div><hr><div class=row>${stat(l.length,'訓練次數')+stat(total(l,'min'),'分鐘')+stat(l.some(x=>x.missingWeight)||!weight()?'—':total(l,'cal'),'估計 kcal')}</div></article>${btn(d.work?(d.work.start?'繼續訓練':'返回課表')+'　→':'✦　智慧推薦　→',"go(activity())",'cta')}<h2>快速選擇</h2><div class=grid>${modes.slice(1).map((m,i)=>btn('<em>0'+(i+1)+'　↗</em><br>'+m,"choose('"+m+"')")).join('')}</div><section class=row>${stat(weight()?weight()+' kg':'未設定','目前體重')+btn('記錄體重',"go('分析')")}</section>` }
+function select(){return '<em>BUILD YOUR SESSION</em><h1>安排訓練</h1>'+chips(modes,mode,m=>"mode='"+m+"';render()")+(mode==='自選肌群'?'<h2>選擇肌群 · 可複選</h2>'+bodyMap('select')+chips(groups,parts,g=>"toggle('"+g+"')"):'')+'<h2>可用時間</h2>'+chips([0,30,45,60,75,90].map(n=>n?n+' 分':'不限'),mins?mins+' 分':'不限',x=>'mins='+(parseInt(x)||0)+';render()')+'<small>僅調整建議份量，隨時可以結束或加練。</small><h2>今天的狀況</h2>'+chips(['有些疲勞','膝蓋不舒服'],[tired?'有些疲勞':'',knee?'膝蓋不舒服':''],x=>(x==='有些疲勞'?'tired=!tired':'knee=!knee')+';render()')+'<p>有膝痛時，推薦會略過下肢與有氧。跑步只在手動新增時出現。</p>'+btn(mode==='自由訓練'?'自行加入動作':'產生課表　→','build()','cta')+d.templates.map((t,i)=>btn('套用 · '+t.mode+' / '+t.items.length+' 項','use('+i+')','wide')).join('')}
+function toggle(g){parts=parts.includes(g)?parts.filter(x=>x!==g):parts.concat(g);render()}
+
+d.steps??={}
+const stepFor=n=>d.steps[n]||(ex(n).pair?1:2.5)
+const rounded=v=>Math.round(v*1000)/1000
+function recommend(x){
+ if(!x||ex(x.n).c)return null
+ let a=x.sets.filter(s=>s.ok),kg=a.at(-1)?.kg
+ if(x.feel===4)return {kg:0,label:'曾回報疼痛，先停止此動作'}
+ if(!kg)return null
+ let step=stepFor(x.n)
+ if(x.feel===2||x.feel===3||a.some(s=>s.r<10)){
+ let lower=rounded(kg-step)
+ return lower>0?{kg:lower,label:'調低一檔'}:{kg:0,label:'請重新校準，確認最低配重'}
+ }
+ if(x.feel===0&&a.length>=2&&a.length===(x.planned||x.sets.length)&&a.every(s=>s.r>=12&&s.kg===kg)&&kg+step<=999)return {kg:rounded(kg+step),label:'可試加一檔'}
+ return {kg,label:'維持末組重量'}
+}
+function nextLoad(n){let x=history(n);return x?.next||recommend(x)}
+function hint(v,n){return v?'<p class=green>'+v.label+(v.kg?' · '+show(n,v.kg)+' '+unit(n):'')+'</p>':''}
+function stepChange(i,v){
+ let n=d.work.items[i].n
+ delete d.work.items[i].offer;delete d.work.items[i].test;if(+v>0&&+v<=100&&rounded(+v)>0)d.steps[n]=+v/factor(n)
+ else alert('每檔請填 0.001 至 100 kg')
+ save()
+}
+function bump(i,j,dir){
+ let x=d.work.items[i],v=+x.sets[j].kg
+ if(!v)return alert('請先輸入器材上實際使用的重量')
+ let k=rounded(v+dir*stepFor(x.n))
+ if(k<=0||k>999)return alert('請核對器材的重量範圍')
+ change(i,j,'kg',k);render()
+}
+function rate(i,r){
+ let x=d.work.items[i],j=x.sets.findIndex(s=>!s.ok)
+ if(r===4){x.feel=4;x.stop=true;d.likes[x.n]=-1;save();render();return}
+ if(x.sets.some(s=>s.ok)){x.feel=r;x.openRate=true;save();render();return}
+ if(!x.sets[j].kg)return alert('先把試做重量填到第一組')
+ let delta=[1,0,-1,-1][r],v=rounded(x.sets[j].kg+delta*stepFor(x.n))
+ x.test=v<=0||v>999?'請核對配重，無合適重量請更換動作。':delta?'可試 '+show(x.n,v)+' '+unit(x.n)+'，確認姿勢穩定再採用。':'可採用 '+show(x.n,v)+' '+unit(x.n)+'。'
+ x.offer=delta&&v>0&&v<=999?v:0
+ save();render()
+}
+function controls(x,i){
+ let n=x.n,has=x.sets.some(s=>s.ok)
+ if(x.stop)return '<p>已停止並排除這個動作。可到動作庫調整偏好。</p>'
+ return hint(nextLoad(n),n)+'<div class="row load"><small>每檔 '+unit(n)+'</small><input aria-label="每檔公斤" type=number step=any inputmode=decimal value="'+show(n,stepFor(n))+'" onchange="stepChange('+i+',this.value)"></div><small>依器材調整，每個動作分開記憶。</small>'+(!has?'<p>從輕重量試做 10 次，把實際重量填入第一組。試做不用打勾。</p>':'')
+}
+function feedback(x,i){
+ let has=x.sets.some(s=>s.ok)
+ if(x.stop)return ''
+ return '<details '+(x.openRate||x.test||x.sets.every(s=>s.ok)?'open':'')+'><summary class=green>'+(has?'正式組感受 · 估算下次重量':'試做後校準重量')+'</summary><div class=chips>'+['非常輕鬆','還能做 2–3 次','勉強完成','姿勢變形','疼痛，停止並排除'].map((t,r)=>btn(t,'rate('+i+','+r+')',has&&x.feel===r?'on':'')).join('')+'</div>'+(has?hint(recommend(x),x.n):'<p>'+(x.test||'遇到疼痛請停止。')+'</p>'+(x.offer?btn('套用 '+show(x.n,x.offer)+' '+unit(x.n),'applyLoad('+i+')','on'):''))+'</details>'
+}
+function applyLoad(i){let x=d.work.items[i];if(!x.offer){render();return}change(i,0,'kg',x.offer);render()}
+function loadField(x,i,j,input){
+ let s=x.sets[j]
+ return '<div class="row load">'+(s.ok||x.stop?'':btn('−','bump('+i+','+j+',-1)'))+input('kg')+(s.ok||x.stop?'':btn('＋','bump('+i+','+j+',1)'))+'</div>'
+}
+function make(n){let c=ex(n).c;return {n,sets:Array.from({length:c?1:tired?2:3},()=>({kg:nextLoad(n)?.kg||0,r:c?mins||20:10,ok:false}))}}
+function allowed(x){return !knee||groups.indexOf(x.g)<5||x.g==='核心'}
+function build(again=false){if(!again)cycle=0;
+let gs=({'自選肌群':parts,'上半身':groups.slice(0,5),'下半身':groups.slice(5,9),'純有氧':['有氧'],'自由訓練':[]})[mode]||['胸','背','股四頭','臀','核心','肩','腿後','二頭','三頭','小腿']
+if(!gs.length&&mode!=='自由訓練')return alert('請先選擇肌群')
+let items=again?d.work.items.filter(x=>x.lock):[],score=g=>recent(14).reduce((a,l)=>a+l.items.filter(i=>ex(i.n).g===g).reduce((s,i)=>s+i.sets.length*(now()-l.date<2*day?5:now()-l.date<7*day?2:1),0),0)
+let list=gs.map(g=>{let pool=db.filter(x=>x.g===g&&allowed(x)&&!['跑步','爬坡快走','樓梯機'].includes(x.n)&&d.likes[x.n]!==-1).sort((a,b)=>(d.likes[b.n]||0)-(d.likes[a.n]||0));return pool.slice(cycle%pool.length).concat(pool.slice(0,cycle%pool.length))}).filter(a=>a.length).sort((a,b)=>score(a[0].g)-score(b[0].g))
+let limit=Math.max(mode==='自選肌群'?gs.length:0,Math.min(tired?4:8,mins?Math.ceil(mins/9):5))
+for(let j=0;j<4;j++)for(let a of list){let x=a[j];if(x&&items.length<limit&&!items.some(i=>i.n===x.n)&&(!x.c||!j))items.push(make(x.n))}
+if(mode==="自選肌群"&&gs.some(g=>!items.some(x=>ex(x.n).g===g)))return alert("部分肌群受限，請檢查膝蓋狀況或動作偏好");if(!items.length&&mode!=='自由訓練')return alert('目前條件沒有合適的推薦，請改選其他部位。')
+d.work={items,mode,mins,parts,knee,tired};save();go('課表');if(!items.length)pick()}
+function use(i){let t=structuredClone(d.templates[i]);t.items=t.items.filter(x=>allowed(ex(x.n))&&d.likes[x.n]!==-1);if(!t.items.length)return alert('此範本沒有可用動作');for(let x of t.items){let v=nextLoad(x.n);if(v)for(let s of x.sets)s.kg=v.kg;delete x.test;delete x.offer}d.work={...t,knee,tired};save();go('課表')}
+function pick(i=-1){fav=false;swap=i;back=activity();filter=i<0?'全部':ex(d.work.items[i].n).g;go('挑選')}
+function add(n){let a=d.work.items;if(a.some(x=>x.n===n))return alert('已在課表中');if(ex(n).c&&a.some((x,i)=>ex(x.n).c&&i!==swap))return alert('請先替換現有的有氧項目');if(swap<0){d.work.at=a.length;a.push(make(n))}else a[swap]=make(n);save();go(back)}
+d.gear??={}
+const gear=n=>d.gear[n]??={},unit=n=>gear(n).lb?'lb':'kg',factor=n=>gear(n).lb?2.20462262185:1,show=(n,v)=>v?Math.round(v*factor(n)*100)/100:''
+const vids={0:'Q5sY1hyAHbU',1:'ippYXtMLRuk',4:'Tpk1pTocROc',5:'Elk1PEHz9ZI',8:'ajXM1Ux1QJo',13:'2g4v5qv8ByM',16:'1ZvsdJ9dgVo',19:'br3Fs0vf0qg',20:'tB10QcpNv0k',25:'Q9d7JXCJnPg'}
+Object.assign(vids,{"2":"DgjoJeILx14","3":"Mft7qhR15e4","10":"fdsFJNvsuIE","11":"Mod-Xpf4G1Q","15":"uz6ZiFKolBE","23":"YQiVUH3aXkU","28":"aG4aVkwwNpk","30":"5Ip3KO3neJw","31":"5Tjwh-8Je68"})
+const groupsAll='全部';const pics={"0":"Machine_Bench_Press","1":"Butterfly","2":"Leverage_Incline_Chest_Press","3":"Dumbbell_Bench_Press","4":"Wide-Grip_Lat_Pulldown","5":"Seated_Cable_Rows","7":"Straight-Arm_Pulldown","8":"Machine_Shoulder_Military_Press","9":"Reverse_Machine_Flyes","10":"Side_Lateral_Raise","11":"Dumbbell_Shoulder_Press","12":"Machine_Bicep_Curl","13":"Dumbbell_Bicep_Curl","14":"Hammer_Curls","16":"Triceps_Pushdown_-_Rope_Attachment","18":"Triceps_Pushdown","20":"Leg_Extensions","21":"Leg_Press","22":"Thigh_Abductor","25":"Seated_Leg_Curl","26":"Lying_Leg_Curls","27":"Seated_Calf_Raise","28":"Standing_Calf_Raises","29":"Ab_Crunch_Machine","30":"Pallof_Press","31":"Cable_Crunch","33":"Bicycling_Stationary","34":"Elliptical_Trainer","35":"Walking_Treadmill","36":"Walking_Treadmill","37":"Stairmaster","38":"Running_Treadmill"}
+function loadPictures(i,button){
+ let root="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"+pics[i]+"/"
+ let wrap=button.parentNode
+ button.remove()
+ for(let k of [0,1]){
+ let im=new Image();im.referrerPolicy='no-referrer';im.alt=k?'結束位置':'起始位置';im.onerror=()=>im.replaceWith('網路或圖庫暫不可用');im.src=root+k+'.jpg';wrap.append(im)
+ }
+}
+const assist=['肩、三頭','肩','肩、三頭','肩、三頭','二頭','二頭、後肩','二頭、後肩','核心','三頭','上背','上背','三頭','前臂','前臂','前臂','前臂','前臂','前臂','前臂','臀','—','臀','—','腿後','腿後','小腿','小腿','—','—','—','肩','—']
+const mistakes=['肩膀聳起、過度拱腰','用身體前後甩動帶起重量','聳肩或以腰部代償','手肘前移、甩動身體','用上半身壓下重量','膝蓋內夾、失去控制','骨盆旋轉或過度挺腰','用慣性甩動小腿','靠彈震反覆起落','憋氣或拉扯頸部','突然增加速度或阻力']
+let selected='胸',fav=false,openGuide=-1
+function sets14(g){return recent(14).flatMap(l=>l.items).filter(i=>ex(i.n).g===g).reduce((s,i)=>s+i.sets.length,0)}
+let atlasID=0
+
+const cardioAreas=['股四頭、臀','股四頭、臀','股四頭、臀','臀、小腿','臀、小腿','臀、股四頭','股四頭、臀、小腿']
+const cardioAssist=['腿後、小腿','腿後、小腿','腿後、小腿','股四頭、腿後','股四頭、腿後','腿後、小腿','腿後']
+function areas(x){ x=ex(x.n)
+ let i=db.indexOf(x),idx=i-db.findIndex(y=>y.c)
+ if(x.c)return [cardioAreas[idx],cardioAssist[idx]]
+ let primary=x.g,secondary=assist[i]
+ if([0,1,2,3].includes(i))secondary=secondary.replace('肩','前肩')
+ if(i===9)primary='後肩'
+ if(i===14)primary='二頭、前臂',secondary='—'
+ if([16,17,18].includes(i))secondary='—'
+ return [primary,secondary]
+}
+function muscleText(v){
+ let names={胸:'胸大肌',背:'背肌',肩:'三角肌',前肩:'前三角肌',後肩:'後三角肌',二頭:'肱二頭肌',三頭:'肱三頭肌',股四頭:'股四頭肌',臀:'臀肌',腿後:'腿後肌群',核心:'核心肌群'}
+ return v.split('、').map(t=>names[t]||t).join('、')
+}
+function muscleKey(x){ x=ex(x.n)
+ let [p,a]=areas(x)
+ return '<div class="key"><div><i></i><b>'+(x.c?'參與':'主訓')+'</b>'+muscleText(p)+'</div>'+(a==='—'?'':'<div><i></i><b>'+(x.c?'其他':'輔助')+'</b>'+muscleText(a)+'</div>')+'</div>'
+}
+function focusMap(x){ x=ex(x.n)
+ let [p,a]=areas(x)
+ return '<button type="button" class="mapTap" aria-label="放大'+x.n+'肌群圖" onclick="zoomMap('+db.indexOf(x)+')">'+bodyMap('info',p,a,x.n)+'</button>'
+}
+function zoomMap(i){
+ let x=db[i],box=$('#muscleView'),[p,a]=areas(x)
+ box.innerHTML='<div class=row><h2>'+x.n+'</h2><button onclick="this.parentElement.parentElement.close()">關閉</button></div>'+bodyMap('info',p,a)+muscleKey(x)+'<p>圖示為一般動作的肌群位置，實際參與程度會隨姿勢與器材改變。</p>'
+ box.showModal()
+}
+function bodyMap(type,main='',extra='',inline=false){
+ const id='mus'+(++atlasID),stats=type==='stats',info=type==='info'
+ const person=b=>{
+ const skin=info?'#d6dce4':b?'#8894ad':'#9caac0'
+ const base='M100 45L89 44Q90 56 85 61C78 70 58 69 49 79Q40 87 40 102C35 112 36 126 32 137Q23 149 20 166L12 198Q5 207 6 219L8 230Q9 232 11 230L11 216L12 234Q14 238 16 233L17 215L19 224Q22 227 22 223L20 209L21 201Q33 181 41 164L47 144Q56 130 59 118Q62 133 68 149Q72 169 65 188C58 209 53 237 60 267L69 305Q72 312 69 325Q64 340 71 372L78 403L77 414Q76 421 64 429Q57 434 62 438Q70 441 80 436L91 430Q94 426 89 414L89 395Q99 354 92 326L92 304L98 259L100 235Z'
+ let s='<path fill="'+skin+'" d="'+base+'"/><path d="M86 60L97 82L70 71ZM34 146L19 194L39 158L50 134ZM65 269L80 309L78 294ZM74 329Q82 366 83 403Q78 375 74 329" fill="#26344d" opacity=".24"/>'
+ function part(j,d,light=false){
+ let g=j===11?'前臂':groups[j],on=type==='select'?parts.includes(g):type==='library'?filter===g:stats?selected===g:main===g,fill=stats?['#79879f','#6794af','#4fcebd','#edfc97'][Math.min(3,Math.ceil(sets14(g)/4))]:on?'#a4f6cc':info&&extra.includes(g)?'#b19af7':light?'#a9b6cc':'#8496b2'
+ if(info){
+ const match=v=>v.split('、').some(t=>t===g||g==='肩'&&t===(b?'後肩':'前肩')||g==='背'&&t==='上背')
+ on=match(main)
+ fill=on?'#0068da':match(extra)?'#ed791d':'#c5cdd7'
+ if(g==='背'&&(extra.includes('上背')||main==='背'))d=d.split(' M99 141')[0]
+ if(g==='背'&&extra.includes('上背'))d=d.split(' M60 109')[0]
+ if(g==='小腿'&&!b)fill='#c5cdd7'
+ }
+ let fn=type==='select'?"toggle('"+g+"')":stats?"selected='"+g+"';render()":"filter='"+g+"';fav=false;render()"
+ return '<path fill="'+fill+'" stroke="'+(info?'#f5f7fb':on?'#dafced':'#a0aec4')+'" stroke-width="'+(on?1.1:1.15)+'" d="'+d+'" '+(info?'':'data-muscle="'+g+'" style="cursor:pointer" onclick="'+fn+'"')+'><title>'+g+'</title></path>'
+ }
+ if(info)s+=part(11,'M33 140Q25 152 22 170L14 194L20 196Q38 171 46 143Z')
+ s+=part(2,'M67 73C48 71 41 85 41 103Q48 96 56 101Q59 85 72 78Z')
+ s+=part(b?4:3,b?'M42 102C35 119 40 130 35 139C46 144 54 126 59 110Q55 97 42 102Z':'M46 102Q39 111 37 133Q40 141 48 134C57 126 61 112 56 102Q52 99 46 102Z',true)
+ if(b){
+ s+=part(1,'M99 58Q92 66 66 72Q84 79 83 102L99 133Z M63 82Q80 80 83 105L60 106L55 101Z M60 109Q72 104 84 109L98 136Q87 147 82 166L72 154Q63 133 60 109Z M99 141Q88 149 81 177L99 185Z')
+ }else{
+ s+=part(0,'M98 85Q73 75 66 85Q58 93 57 104C72 107 78 120 98 110Q101 96 98 85Z',true)
+ s+=part(9,'M65 111Q81 119 79 135L81 171L70 179Q74 153 65 111Z M82 119Q90 113 99 116L99 130Q87 135 82 129Z M82 135Q90 136 99 133V148Q91 153 82 148Z M82 152Q92 155 99 151V165Q90 170 83 164Z M83 168L99 169V182Q88 181 83 168Z')
+ }
+ s+=part(b?7:5,b?'M60 247Q76 252 96 247L91 292Q89 303 81 297Q68 299 60 247Z':'M60 246Q77 250 96 245L91 287Q88 305 81 301C74 300 64 281 60 246Z',true)
+ s+=part(8,b?'M74 323Q62 351 79 377Q82 362 82 336Q82 364 89 375Q100 342 89 323Q82 331 74 323Z':'M74 325Q67 344 79 378L83 359L88 379Q97 346 89 325Q83 334 74 325Z')
+ s+='<path fill="#313c58" d="M66 179Q79 185 101 184V230L97 248Q75 254 55 246Q57 209 66 179Z"/><path d="M66 183Q87 189 100 188M58 243Q75 249 97 244" fill="none" stroke="#93a3c3" stroke-width="2"/>'
+ if(b)s+=part(6,'M66 191Q87 197 99 194L98 224Q87 239 59 227Q58 209 66 191Z')
+ else s+='<path d="M70 196L60 221M98 192L95 211" stroke="#75849e" fill="none" stroke-width="2"/>'
+ const left=s.replace('L14 194L20 196','L21 194L27 196').replace('12 198Q5 207 6 219L8 230Q9 232 11 230L11 216L12 234Q14 238 16 233L17 215L19 224Q22 227 22 223L20 209L21 201','20 197Q15 206 16 217L20 229Q22 232 23 228L22 216L25 231Q27 234 28 229L27 215L30 222Q34 224 32 220L29 208L28 200').replace('L19 194','L25 194').replace('78 403L77 414','73 403L72 414').replace('89 414L89 395','85 414L86 395')
+ return '<g transform="translate('+(b?203:0)+' 0)">'+left+'<g transform="translate(200 0) scale(-1 1)">'+s+'</g><path fill="'+skin+'" d="M81 28Q82 9 100 10Q120 11 119 29Q124 27 119 40L116 41Q111 57 100 57Q89 57 84 41Q78 38 81 28Z"/><path fill="#394460" d="'+(b?'M82 33Q72 4 98 6Q124 4 118 35L111 48L89 48Z':'M81 34Q74 13 85 12Q88 3 104 6Q124 5 119 30L116 35L111 19Q100 26 88 23L84 35Z')+'"/><path d="M64 435Q77 428 80 419M136 435Q123 428 117 419" stroke="#c9d4e6" fill="none" opacity=".7"/></g>'
+ }
+ if(inline){
+ const muscle=main.split('、')[0]
+ const frames={胸:[0,150,99],背:[1,166,117],肩:[0,160,89],後肩:[1,158,91],二頭:[0,160,133],三頭:[1,160,133],核心:[0,132,148],股四頭:[0,127,263],臀:[1,134,215],腿後:[1,128,270],小腿:[1,108,355]}
+ const [rear,size,cy]=ex(inline).c?(muscle==='臀'?[1,198,286]:[0,191,288]):frames[muscle]
+ const cx=rear?303:100,h=Math.round(size*1.1),top=cy-h/2
+ const lab=rear?'背面':'正面'
+ return `<svg viewBox="${cx-size/2} ${top} ${size} ${h}" width="100%" aria-hidden="true" data-side="${lab}" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet"><g class="focusFigure" style="transform-origin:${cx}px ${cy}px">${person(!!rear)}</g></svg>`
+ }
+ return '<div class=anatomy><svg viewBox="0 0 404 445" width="100%" stroke-linejoin="round">'+person(false)+person(true)+'</svg><div class=views><span>正面</span><span>背面</span></div></div>'+(stats?'<div class=row><b>'+selected+' · '+sets14(selected)+' 組</b><small>近 14 天訓練量</small></div>':info?'':'<small>點選身體部位或下方名稱'+(type==='select'?'，可複選':'')+'</small>')
+}
+
+function photoDB(){return new Promise((ok,no)=>{let req=indexedDB.open('forge-photos',1);req.onupgradeneeded=()=>req.result.createObjectStore('photos');req.onsuccess=()=>ok(req.result);req.onerror=no})}
+async function photo(i,file,remove=false){
+ let el=$('#pic'+i);if(!el)return
+ try{
+ let base=await photoDB(),data
+ if(file){let img=await createImageBitmap(file),c=document.createElement('canvas'),r=Math.min(1,950/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);data=c.toDataURL('image/jpeg',.8);img.close()}
+ let tx=base.transaction('photos',file||remove?'readwrite':'readonly'),st=tx.objectStore('photos'),key=db[i].n
+ let req=file?st.put(data,key):remove?st.delete(key):st.get(key)
+ tx.oncomplete=()=>{let src=file?data:remove?'':req.result;el.innerHTML=src?'<img alt="我的器材" src="'+src+'">'+btn('移除照片','if(confirm(\'移除這張照片？\'))photo('+i+',null,true)','muted'):'';base.close()}
+ tx.onerror=()=>alert('無法儲存照片，請檢查本機空間')
+ }catch{if(file||remove)alert('無法存取照片，請檢查格式或瀏覽器儲存權限')}
+}
+function guide(n){
+ let x=ex(n),i=db.indexOf(x),v=d.likes[n]||0,g=gear(n),a=assist[i]||'下肢與核心'
+ return `<details ontoggle="if(this.open){openGuide=${i};photo(${i})}else if(openGuide===${i})openGuide=-1" ${openGuide===i?'open':''}><summary>${n}　<small>${x.g} · 教學與器材</small></summary>
+
+ ${pics[i]?'<div><button type=button onclick="loadPictures('+i+',this)">查看起始與結束位置 ↗</button><br><small>線上參考圖 · Free Exercise DB，機型可能不同</small></div>':''}
+ ${muscleKey(x)}
+ ${'<details><summary>查看肌群位置</summary>'+bodyMap('info',...areas(x))+'</details>'}
+ <p>01　${x.t}<br>02　${x.c?'維持舒適節奏，逐步減速。':'出力吐氣，緩慢回到起始位置。'}<br>避免　${mistakes[groups.indexOf(x.g)]}</p>
+ <a target=_blank rel=noreferrer href="https://www.youtube.com/${vids[i]?'watch?v='+vids[i]:'results?search_query='+encodeURIComponent(n+' 中文 正確動作 教學')}">${vids[i]?'▶ 中文教學影片':'搜尋 YouTube 中文教學'} ↗</a>
+ <p>同部位可替換動作</p>${db.filter(y=>y.g===x.g&&y!==x&&d.likes[y.n]!==-1&&allowed(y)).map(y=>btn(y.n,'alternative('+i+','+db.indexOf(y)+')','mini')).join('')||'<small>目前沒有適合的替換</small>'}
+ <hr><em>MY EQUIPMENT</em><h2>我的器材</h2>
+ ${x.c?'':chips(['kg','lb'],unit(n),u=>'gear(db['+i+'].n).lb='+(u==='lb')+';save();render()')}
+ ${['位置','座椅高度','握把刻度'].map((t,j)=>'<label>'+t+'<input value="'+esc(g[j])+'" onchange="gear(db['+i+'].n)['+j+']=this.value;save()"></label>').join('')}
+ <label>其他筆記<input value="${esc(d.notes[n])}" onchange="d.notes[db[${i}].n]=this.value;save()"></label>
+ <div id="pic${i}"></div><label class=upload>＋ 拍照或從相簿選擇<input type=file hidden accept="image/*" onchange="photo(${i},this.files[0])"></label><small>照片只存本機，不含在 JSON 備份。</small>
+ ${chips(['收藏','普通','排除'],['排除','普通','收藏'][v+1],t=>'d.likes[db['+i+'].n]='+({收藏:1,普通:0,排除:-1}[t])+';save();render()')}</details>`
+}
+function alternative(i,j){
+ let k=d.work?.items.findIndex(x=>x.n===db[i].n)??-1
+ if(['訓練','課表'].includes(page)&&k>=0){
+ if(d.work.items[k].sets.some(s=>s.ok))return alert('已有完成紀錄，請另行新增動作')
+ swap=k;back=page;openGuide=-1;add(db[j].n)
+ }else{filter=db[j].g;fav=false;openGuide=j;render();document.querySelector('details[open]')?.scrollIntoView()}
+}
+
+let audio,wake,pending=false
+function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch{}}
+function chime(){
+ if(!audio||d.sound===false)return
+ for(let j of [0,.21]){let osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+j;osc.frequency.value=j?880:660;gain.gain.setValueAtTime(.12,t);gain.gain.exponentialRampToValueAtTime(.001,t+.32);osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.33)}
+}
+async function awake(){
+ if(typeof navigator==='undefined'||!navigator.wakeLock)return
+ if(!d.work?.start||d.work.pause||!d.awake||document.hidden){wake?.release();wake=null;return}
+ if(pending||wake)return
+ pending=true
+ try{let token=await navigator.wakeLock.request('screen');wake=token;token.addEventListener('release',()=>{if(wake===token)wake=null});if(!d.work?.start||!d.awake||d.work.pause){token.release();wake=null}}
+ catch{d.awake=false;alert('目前無法保持常亮，請檢查低耗電模式或瀏覽器權限。')}
+ finally{pending=false}
+}
+document.addEventListener?.('visibilitychange',()=>{awake();tick()})
+function jump(i){d.work.at=i;openGuide=-1;save();go('訓練')}
+
+function previous(n){
+ let a=history(n)?.sets
+ if(!a)return ''
+ return '<div class=history><small>上次各組 · '+unit(n)+' × 次</small><p>'+a.map((s,i)=>(i+1)+'｜'+(show(n,s.kg)||'—')+' × '+s.r).join('　')+'</p></div>'
+}
+function poster(l){
+ let c=document.createElement('canvas');c.width=960;c.height=1040
+ let ctx=c.getContext('2d')
+ function line(s,x,y,size,color='#171719'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(s,x,y,820)}
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,960,1040)
+ line('/// FORGE',64,112,64,'#171719');line(fmt(l.date)+'     /     '+l.mode,64,207,38)
+ line('訓練完成',64,340,96);line(l.min+' 分鐘',64,514,72);line(l.num+' 組重訓',500,514,62)
+ line(l.kg+' kg',64,660,60,'#171719');line(l.missingWeight?'— kcal':'約 '+l.cal+' kcal',500,660,53,'#303033')
+ line('累積訓練容量',64,726,32);line('估計活動消耗',500,726,32)
+ line([...new Set(l.items.map(x=>ex(x.n).g))].join(' · '),64,906,42)
+ let a=document.createElement('a');a.download='FORGE-'+l.date+'.png';a.href=c.toDataURL();a.click()
+}
+function library(){let choosing=page==='挑選';return (choosing?btn('← 回課表','go(back)'):'')+'<h1>'+(choosing?'選擇動作':'動作庫')+'</h1>'+bodyMap('library')+btn(fav?'顯示全部':'★ 我的收藏','fav=!fav;filter=groupsAll;render()',fav?'on':'')+chips(['全部',...groups],filter,g=>"filter='"+g+"';render()")+db.filter(x=>(!fav||d.likes[x.n]===1)&&(filter==='全部'||x.g===filter)&&(!choosing||allowed(x)&&d.likes[x.n]!==-1)).map(x=>'<section>'+(choosing?'<div style="float:right">'+btn('＋',"add('"+x.n+"')")+'</div>':'')+guide(x.n)+(x.n==='跑步'?'<p>手動備選 · 有膝痛時請停止</p>':'')+'</section>').join('')}
+function start(){if(!d.work.items.length)return pick();unlock();d.work.start=now();d.work.focus=true;d.work.at=0;save();go('訓練')}
+function done(i,j){unlock();let w=d.work,x=w.items[i],s=x.sets[j];if(w.pause)return alert('請先繼續訓練');if(!s.ok&&!ex(x.n).c&&!s.kg)return alert('請先設定這一組的重量')
+if(x.stop)return
+delete x.test;delete x.offer;delete x.feel;s.ok=!s.ok;w.rest=s.ok&&!ex(x.n).c?now()+1000*(d.rest||90):0;save();render()}
+function change(i,j,k,v){let x=d.work.items[i],a=x.sets;delete x.offer;delete x.test;delete x.feel;for(let s of a.slice(j))if(!s.ok)s[k]=Math.min(k==='kg'?999:600,Math.max(k==='kg'?0:1,Number(v)||0));save();document.querySelectorAll(`[data-field="${i}-${k}"]`).forEach((e,b)=>e.value=k==='kg'?show(x.n,a[b].kg):a[b].r)}
+function edit(f){f(d.work.items);save();render()}
+function move(i){edit(a=>a.splice(i-1,0,a.splice(i,1)[0]))}
+function pause(){let w=d.work;if(w.pause){w.start+=now()-w.pause;if(w.rest)w.rest+=now()-w.pause;delete w.pause}else w.pause=now();save();render()}
+function elapsed(w){return Math.max(0,((w.pause||now())-w.start)/1000)}
+function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,0)}
+setInterval(tick,500)
+function plan(){
+ let w=d.work,a=w.items
+ if(w.start)return session(w)
+ return '<em>SESSION PLAN</em><h1>'+w.mode+'</h1><div class=row><b>'+a.length+' 個動作 · '+(w.mins?w.mins+' 分':'不限時間')+'</b>'+btn('重新安排','cycle++;build(true)','muted')+'</div>'+a.map((x,i)=>{
+ let n=x.n,c=ex(n).c
+ return '<section class=prep><div class=row><em>0'+(i+1)+'　'+ex(n).g+'</em><small>'+(c?x.sets[0].r+' 分鐘':x.sets.length+' 組 × '+x.sets[0].r+' 次')+'</small></div>'+guide(n)+'<div class=chips>'+btn('替換','pick('+i+')')+(!c?btn('− 組','if(d.work.items['+i+'].sets.length>1)edit(a=>a['+i+'].sets.pop())')+btn('＋ 組','extend('+i+')'):'')+btn(x.lock?'已鎖定':'鎖定','edit(a=>a['+i+'].lock=!a['+i+'].lock)',x.lock?'on':'')+(i?btn('上移','move('+i+')'):'')+btn('移除','edit(a=>a.splice('+i+',1))','muted')+'</div></section>'}).join('')+btn('＋ 新增動作','pick()','wide')+btn('儲存為範本',"if(d.work.items.length){d.templates.push(structuredClone(d.work));save();alert('已儲存')}",'muted')+btn('重選部位',"delete d.work;save();go('選擇')",'muted')+'<div class=launch>'+btn(a.length?'開始訓練　→':'挑選第一個動作','start()','cta')+'</div>'
+}
+function extend(i){edit(a=>{let x=a[i];x.sets.push({...x.sets.at(-1),ok:false});delete x.feel})}
+function remaining(x){return x&&!x.stop&&!x.skip&&x.sets.some(s=>!s.ok)}
+function nextIndex(w){for(let k=1;k<w.items.length;k++){let i=(k+w.at)%w.items.length;if(remaining(w.items[i]))return i}return -1}
+function switchTo(i){let w=d.work;w.rest=0;w.items[i].skip=false;jump(i)}
+function skipItem(){let w=d.work;w.items[w.at].skip=true;let i=nextIndex(w);if(i>=0)switchTo(i);else{w.rest=0;save();go('訓練')}}
+function amend(i,j){let w=d.work;w.rest=0;delete w.lastDone;let x=w.items[i];x.sets[j].ok=false;delete x.feel;x.skip=false;w.at=i;save();go('訓練')}
+function record(i,j){
+ let w=d.work,x=w.items[i],s=x.sets[j]
+ if(s.ok||w.rest||w.pause||x.stop)return
+ if(!ex(x.n).c&&!s.kg){alert('請先輸入這組實際使用的重量');return}
+ done(i,j)
+ w.lastDone=j;w.restLength=d.rest||90;if(!remaining(x))w.rest=0
+ save();go('訓練')
+}
+function endRest(){d.work.rest=0;save();go('訓練')}
+function tick(){
+ let w=d.work;if(!w?.start)return
+ if($('#clock'))$('#clock').textContent=clock(elapsed(w))
+ if(!w.rest)return
+ let r=Math.ceil((w.rest-(w.pause||now()))/1000)
+ if(r<=0&&!w.pause){w.rest=0;save();if(r>=-3)chime();if(page==='訓練')go('訓練');return}
+ if($('#rest')?.parentNode){$('#rest').textContent=clock(Math.max(0,r));$('#arc')?.setAttribute?.('stroke-dashoffset',100-Math.min(100,100*r/(w.restLength||d.rest||90)))}
+}
+function setNumber(i,j,k,value){
+ let x=d.work.items[i],v=Number(value)
+ if(!Number.isFinite(v)||v<0||k==='r'&&v<1||v>999){alert('請確認數值');render();return}
+ if(k==='r')v=Math.min(600,Math.round(v))
+ change(i,j,k,k==='kg'?v/factor(x.n):v)
+ if(k==='kg'&&$('.stepper label'))$('.stepper label').textContent=(ex(x.n).pair?'單支重量':'重量')+' · '+unit(x.n)+(v?'':'　尚未設定')
+}
+function nudge(i,j,k,by){
+ let x=d.work.items[i],s=x.sets[j],v=k==='kg'?s.kg*factor(x.n):s.r
+ setNumber(i,j,k,Math.max(k==='kg'?0:1,rounded(v+by*(k==='kg'?stepFor(x.n)*factor(x.n):1))));render()
+}
+function session(w){
+ w.at=Math.max(0,Math.min(w.at||0,w.items.length-1))
+ let i=w.at,x=w.items[i],n=x.n,c=ex(n).c,j=x.sets.findIndex(s=>!s.ok),s=x.sets[j],a=w.items,next=nextIndex(w),t=a.flatMap(y=>y.sets),logged=t.filter(y=>y.ok).length,all=x.sets.length,prev=history(n)?.sets[j],rest=w.rest&&j>=0&&!x.stop,more=a.filter(remaining),eta=more.reduce((sum,y)=>sum+y.sets.reduce((m,z)=>m+(z.ok?0:ex(y.n).c?z.r*60:40+(d.rest||90)),0),0)
+ let title=`<div class="row topline"><button aria-label="返回首頁" onclick="go('首頁')"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>${rest?'':'<small>已訓練 <b id=clock>'+clock(elapsed(w))+'</b></small>'}<button aria-label="${w.pause?'繼續':'暫停'}" onclick="pause()">${w.pause?'▶':'❚❚'}</button></div>`
+ const fmtSet=(y,z)=>ex(y.n).c?z.r+' 分鐘':(z.kg?show(y.n,z.kg)+' '+unit(y.n):'尚未設定重量')+' × '+z.r+' 次'
+ let bottom='',panel=''
+ if(w.pause)return title+'<article class=finished><em>PAUSED</em><h1>訓練已暫停</h1><p>計時與休息倒數都已暫停。</p>'+btn('繼續訓練','pause()','cta')+'</article>'+btn('結束並儲存','finish()','wide')
+ let queue='<details class=queue><summary>動作 '+(i+1)+' / '+a.length+'　<span>切換動作 ⌄</span></summary>'+a.map((y,k)=>btn((y.stop?'停止':y.skip?'略過':remaining(y)?(k+1):'✓')+'　'+y.n+'　'+y.sets.filter(z=>z.ok).length+'/'+y.sets.length,'switchTo('+k+')',i===k?'wide on':'wide')).join('')+btn('＋ 新增動作','pick()','wide')+'<small>整場已記錄 '+logged+' / '+t.length+' 組或段，預估還需 '+Math.ceil(eta/60)+' 分鐘。</small></details>'
+ let heading='<div class=row><h1>'+n+'</h1><span class=tag>'+ex(n).g+'</span></div>'
+ let fields=k=>{
+ let kg=k==='kg',title=kg?(ex(n).pair?'單支重量':'重量')+' · '+unit(n)+(s.kg?'':'　尚未設定'):c?'有氧時間 · 分鐘':'次數 · 次',v=kg?show(n,s.kg):s.r
+ return '<div class=stepper><label>'+title+'</label><div class=row>'+[-1,0,1].map(dir=>dir?btn(dir>0?'＋':'−',"nudge("+i+","+j+",'"+k+"',"+dir+")"):`<input aria-label="${title}" type=number inputmode="${kg?'decimal':'numeric'}" min=0 step=any placeholder="點此輸入" value="${v}" onfocus="this.select()" onchange="setNumber(${i},${j},'${k}',this.value)">`).join('')+'</div></div>'
+ }
+ let main='',aux='',cta='',after=''
+ if(rest){
+ let last=w.lastDone??x.sets.findLastIndex(z=>z.ok)
+ main=`<div class=lead><h1>組間休息</h1><span>第 ${last+1} 組已完成</span></div><div class=clockface><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" stroke="var(--track)" stroke-width="11" fill="none"/><circle id="arc" cx="100" cy="100" r="93" fill="none" stroke="var(--button)" stroke-width="11" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/></svg><b id=rest>${clock(Math.max(0,Math.ceil((w.rest-now())/1000)))}</b></div><div class="row offsets">${btn('− 15 秒','d.work.rest-=15000;save();tick()')+btn('＋ 15 秒','d.work.rest+=15000;save();tick()')}</div><div class=slab><b>下一組 · ${n}</b><small>第 ${j+1} 組　${fmtSet(x,s)}</small></div>`
+ cta=btn('跳過休息','endRest()','cta');after='倒數結束自動進入第 '+(j+1)+' 組'
+ if(last>=0)aux=btn('復原剛剛完成的組數','amend('+i+','+last+')','muted')
+ }else if(!remaining(x)){
+ let label=x.stop?'已停止':x.skip?'已略過':'已完成'
+ let y=next>=0?a[next]:null,un=y?.sets.filter(z=>!z.ok)
+ main='<div class=center>'+(x.stop||x.skip?'':'<span class=checkdot>✓</span>')+'<h1>'+n+label+'</h1></div>'
+ if(x.sets.some(z=>z.ok))main+='<div class="slab recap">'+x.sets.map((z,k)=>z.ok?'<div class=row><span>'+(c?'有氧':'第 '+(k+1)+' 組')+'</span><b>'+fmtSet(x,z)+'</b><i>✓</i></div>':'').join('')+'</div>'
+ if(y)main+='<div class="slab next"><small>下一個動作</small><strong>'+y.n+'</strong><small>'+(ex(y.n).c?un[0].r+' 分鐘':un.length+' 組 × '+un[0].r+' 次')+'</small></div>'
+ cta=y?btn('開始'+y.n+'　→','switchTo('+next+')','cta'):logged?btn('完成訓練並儲存　✓','finish()','cta'):btn('挑選其他動作','pick()','cta')
+ bottom=(!x.stop&&!x.skip&&!c?btn('加做一組','extend('+i+');scrollTo(0,0)','more'):'')+(x.skip?btn('回到這個動作','switchTo('+i+')','more'):'')
+ if(!x.stop&&!c&&!x.skip)panel=feedback(x,i)
+ }else{
+ let desc=j>0&&x.sets[j-1].ok?'上一組 '+fmtSet(x,x.sets[j-1]):prev?'上次 '+fmtSet(x,prev):c?'請輸入實際運動時間':'點重量直接輸入，或用 ＋／− 調整'
+ main='<div class=target><div class=lead><h1>'+n+'</h1><span>'+(c?'記錄本次有氧':'第 '+(j+1)+' 組，共 '+all+' 組')+'</span><div class=segments>'+x.sets.map((z,k)=>'<i class="'+(z.ok?'filled':j===k?'current':'')+'"></i>').join('')+'</div>'+muscleKey(x)+'</div>'+focusMap(x)+'</div><article class=activeSet>'+(!c?fields('kg'):'')+fields('r')+'</article><small class=note>'+desc+'</small>'
+ let another=x.sets.filter(z=>!z.ok).length>1
+ cta=btn(c?'完成有氧　✓':'✓　完成第 '+(j+1)+' 組','record('+i+','+j+')','cta')
+ after=another?'完成後休息 '+(d.rest||90)+' 秒':next>=0?'下一個動作 · '+a[next].n:'完成後確認並儲存訓練'
+ aux='<div class=row>'+btn('跳過此動作','skipItem()','muted')+(!x.sets.some(z=>z.ok)?btn('替換動作','pick('+i+')','muted'):'')+'</div>'
+ if(!c)aux+='<details '+(x.test?'open':'')+'><summary>重量設定與試做校準</summary>'+controls(x,i)+(x.sets.some(z=>z.ok)?'':feedback(x,i))+'</details>'
+ }
+ let list=x.sets.map((z,k)=>!z.ok?'':'<div class=row><small>第 '+(k+1)+' 組　'+(c?z.r+' 分':show(n,z.kg)+' '+unit(n)+' × '+z.r)+'</small>'+(x.stop?'':btn('重填','amend('+i+','+k+')','muted'))+'</div>').join('')
+ return '<div class=stage>'+title+'<div class=flow>'+main+'</div><div class=primary>'+cta+bottom+(after?'<small>'+after+'</small>':'')+'</div></div><div class=extras>'+panel+(rest?'':queue)+aux+(rest?'':guide(n)+(list?'<details><summary>已完成的組數 · 可修改</summary>'+list+'</details>':'')+(history(n)&&!c?'<details><summary>上次逐組成績</summary>'+previous(n)+'</details>':''))+'<details '+(w.options?'open':'')+' ontoggle="if(this.isConnected)d.work.options=this.open"><summary>休息與提醒設定</summary><small>已訓練是整場累計時間，包含組間休息，不含暫停。組間倒數只在同一動作的兩組之間顯示。</small>'+chips([45,60,90,120,150],d.rest||90,v=>'d.rest='+v+';save();render()')+'<small>下次休息秒數 · 音效需網頁在前景</small><div class=chips>'+btn(d.sound===false?'音效關':'音效開','unlock();d.sound=d.sound===false;save();chime();render()')+(typeof navigator!=='undefined'&&navigator.wakeLock?btn(d.awake?'常亮開':'常亮關','d.awake=!d.awake;save();render()'):'')+'</div></details><div class=row>'+(logged&&(remaining(x)||next>=0)?btn('提前結束並儲存','finish()','muted'):'')+btn('放棄訓練',"if(confirm('放棄這次訓練？本次紀錄將不會儲存。')){delete d.work;save();go('首頁')}",'muted')+'</div></div>'
+}
+
+function finish(){let w=d.work,items=w.items.map(x=>({...x,planned:x.sets.length,sets:x.sets.filter(s=>s.ok)})).filter(x=>x.sets.length)
+if(!items.length)return alert('請先完成一組');if(!confirm('儲存已完成的組數和有氧時間，結束這次訓練？'))return
+let cardio=items.filter(x=>ex(x.n).c).reduce((v,x)=>v+total(x.sets,'r'),0),min=Math.max(cardio,Math.round(elapsed(w)/60)),kg=0,num=0
+for(let x of items)if(!ex(x.n).c)for(let s of x.sets){num++;kg+=s.kg*s.r*(ex(x.n).pair?2:1)}
+let cal=Math.round(weight()*((min-cardio)*2.5+cardio*3)/60)
+for(let x of items)x.next=recommend(x);d.logs.unshift({missingWeight:!weight(),date:now(),items,min,num,kg:Math.round(kg),cal,mode:w.mode});delete d.work;save();go('成果')}
+function report(l){return '<section><b>'+fmt(l.date)+' · '+l.mode+'</b><div class=row>'+stat(l.min,'分鐘')+stat(l.num,'重訓組數')+stat(l.kg,'容量 kg')+stat(l.missingWeight?'—':l.cal,'估計 kcal')+'</div><hr>'+l.items.map(x=>'<p>'+x.n+'　'+x.sets.map(s=>ex(x.n).c?s.r+' 分':(show(x.n,s.kg)||'—')+' '+unit(x.n)+'×'+s.r).join(' / ')+'</p>'+(x.next?'下次'+hint(x.next,x.n):'')).join('')+'</section>'}
+function analysis(){let w=d.weights.slice(-7);return '<em>PROGRESS</em><h1>訓練分析</h1><section><div class=row>'+stat(weight()||'—','目前 kg')+stat(w.length?(total(w,'kg')/w.length).toFixed(1):'—','近 7 筆平均')+'</div><p>每日保留最後一次量測</p><div class=row><input id=kg type=number inputmode=decimal value="'+(weight()||'')+'">'+btn('記錄','weigh()')+'</div>'+w.map(x=>'<p>'+fmt(x.date)+'　'+x.kg+' kg</p>').join('')+'</section><h2>近 14 天 · 肌群組數</h2>'+bodyMap('stats')+groups.slice(0,10).map(g=>{let n=recent(14).flatMap(x=>x.items).filter(x=>ex(x.n).g===g).flatMap(x=>x.sets).length;return n?'<p>'+g+'　'+n+' 組</p>'+bar(n*5):''}).join('')+'<h2>歷史紀錄</h2>'+(d.logs.map(report).join('')||'<p>完成第一場訓練後，這裡會顯示實際紀錄。</p>')}
+function weigh(){let kg=+$('#kg').value;if(kg<20||kg>350||!kg)return alert('請確認體重');d.weights=d.weights.filter(x=>fmt(x.date)!==fmt(now()));d.weights.push({kg,date:now()});save();render()}
+function me(){return '<em>PERSONAL RECORDS</em><h1>個人設定</h1>'+cloudUI()+'<section>組間休息（秒）'+chips([45,60,90,120,150],d.rest||90,x=>'d.rest='+x+';save();render()')+'</section><h2>訓練里程碑</h2>'+[1,10,25,50,100].map(n=>'<section><b class=green>'+(d.logs.length>=n?'◆ 已達成':'◇ '+d.logs.length+' / '+n)+'</b>　累積 '+n+' 次'+bar(d.logs.length/n*100)+'</section>').join('')+'<section><p>估算活動熱量採用體重 × 小時 × 假設淨 MET（重訓 2.5、有氧 3），包含組間休息。不同強度誤差可能很大。</p></section>'}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='FORGE.json';a.click()}
+let lastFocus=''
+let lastView=''
+function render(){let key=[page,d.work?.at,!!d.work?.rest,!!d.work?.pause,d.work?.items?.[d.work.at]?.sets.filter(z=>z.ok).length].join('/')
+ if(key!==lastView){let el=$('main');el.classList?.remove('enter');void el.offsetWidth;el.classList?.add('enter');lastView=key}
+ let target=page==='訓練'?d.work?.items?.[d.work.at]?.n:''
+ document.body?.classList.toggle('focusChanged',!!target&&lastFocus!==target)
+ lastFocus=target
+ document.body?.classList.toggle('live',page==='訓練');awake();$('main').innerHTML=({'首頁':home,'選擇':select,'動作庫':library,'挑選':library,'課表':plan,'訓練':plan,'分析':analysis,'個人':me,'成果':()=>'<em>SESSION COMPLETE</em><h1>訓練完成</h1>'+report(d.logs[0])+btn('儲存成果卡 PNG','poster(d.logs[0])','wide')+btn('回首頁',"go('首頁')",'cta')})[page]()
+$('nav').innerHTML=['首頁','動作庫','訓練','分析','個人'].map((p,i)=>btn('<svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="'+['M3 10L12 3L21 10V21H15V14H9V21H3Z','M2 10V14M5 6V18M19 6V18M22 10V14M5 12H19','M12 4V20M4 12H20','M4 20V12M12 20V4M20 20V9','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21'][i]+'"/></svg>'+(i===2?'':p),i===2?'go(activity())':"go('"+p+"')",i===2?'mid':page===p?'active':'')).join('');tick()}
+if(d.work)({mode,mins,parts,knee,tired}=d.work)
+const projectURL='https://vahaxiaxdoodsjksiayj.supabase.co',publicKey='sb_publishable_9xVW17MYimJBh2KGN6zJFg_Rfl0A0Ju'
+
+// FORGE 1.4 · single-user snapshots. Photos stay in IndexedDB.
+let cfg=JSON.parse(localStorage.forgeLink||'null'),auth=JSON.parse(localStorage.forgeSession||'null')
+if(auth&&(cfg?.url!==projectURL||cfg.key!==publicKey))auth=null
+let busy=false,conflict=null,pushTimer,offlineReady=false,notice=''
+const meta=()=>JSON.parse(localStorage.forgeSync||'{}')
+const setMeta=m=>localStorage.forgeSync=JSON.stringify(m)
+function statusLine(){
+ let m=meta()
+ return notice||(conflict?'兩邊都有不同紀錄，請選擇保留版本':busy?'正在同步…':!auth?'僅存本機':navigator.onLine===false?'離線 · 連線後自動同步':m.dirty?'本機有變更待同步':m.when?'已同步 · '+new Date(m.when).toLocaleString('zh-TW'):'尚未同步')
+}
+function showStatus(msg=''){
+ notice=msg
+ if(typeof document.getElementById!=='function')return
+ let el=document.getElementById('cloudStatus');if(el)el.textContent=statusLine()
+ let pill=document.getElementById('syncPill');if(pill)pill.textContent=statusLine()
+ let cache=document.getElementById('offlineStatus');if(cache)cache.textContent=offlineLabel()
+}
+function offlineLabel(){return offlineReady?'已快取 · 可離線啟動':globalThis.location?.protocol==='file:'?'單檔模式 · 資料留在目前瀏覽器':'尚未確認離線快取'}
+function queueSync(ms=1200){
+ clearTimeout(pushTimer)
+ if(auth&&!conflict)pushTimer=setTimeout(()=>sync(),ms)
+}
+function persist(){
+ try{
+ let m=meta();m.dirty=true;setMeta(m)
+ localStorage.forge=JSON.stringify(d)
+ showStatus();queueSync()
+ }catch{alert('儲存失敗，請先匯出備份，不要關閉頁面')}
+}
+function validated(raw){
+ const fail=()=>{throw Error('備份格式不符，原紀錄已保留')}
+ const ok=v=>{if(!v)fail()}
+ let obj=JSON.parse(JSON.stringify(raw))
+ function inspect(a,depth=0){
+ ok(depth<16)
+ if(!a||typeof a!=='object')return
+ for(let [k,v] of Object.entries(a)){
+ ok(!['__proto__','constructor','prototype'].includes(k))
+ if(typeof v==='string'&&!['notes','gear'].includes(k)&&depth<1)ok(!/[<>]/.test(v))
+ inspect(v,depth+1)
+ }}
+ inspect(obj)
+ let num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0
+ let safe=v=>typeof v==='string'&&!/[<>"'&]/.test(v)
+ let dict=v=>v&&typeof v==='object'&&!Array.isArray(v)
+ ok(dict(obj)&&Array.isArray(obj.logs)&&Array.isArray(obj.weights)&&Array.isArray(obj.templates))
+ for(let k of ['notes','gear','likes','steps']){
+ obj[k]??={};ok(dict(obj[k]))
+ for(let [n,v] of Object.entries(obj[k])){
+ ok(ex(n));if(k==='notes')ok(typeof v==='string')
+ if(k==='gear')ok(dict(v)&&Object.values(v).every(x=>typeof x==='string'||typeof x==='boolean'))
+ if(k==='likes')ok([-1,0,1].includes(v))
+ if(k==='steps')ok(num(v)&&v>0)
+ }}
+ for(let x of obj.weights)ok(num(x.date)&&num(x.kg))
+ function sessionCheck(w,log){
+ ok(dict(w)&&modes.includes(w.mode)&&Array.isArray(w.items))
+ if(log)for(let k of ['min','cal','num','kg','date'])ok(num(w[k]))
+ else{
+ ok(num(w.mins)&&Array.isArray(w.parts)&&w.parts.every(p=>groups.includes(p)))
+ for(let k of ['start','pause','rest','at','lastDone','restLength'])if(w[k]!=null)ok(num(w[k]))
+ if(w.start)ok(w.items.length>0)
+ }
+ for(let x of w.items){
+ ok(dict(x)&&ex(x.n)&&Array.isArray(x.sets)&&x.sets.length)
+ if(x.test!=null)ok(safe(x.test))
+ if(x.offer!=null)ok(num(x.offer))
+ if(x.next)ok(safe(x.next.label)&&num(x.next.kg))
+ for(let t of x.sets)ok(num(t.kg)&&num(t.r)&&typeof t.ok==='boolean')
+ }}
+ obj.logs.forEach(l=>sessionCheck(l,true));obj.templates.forEach(l=>sessionCheck(l,false))
+ if(obj.work)sessionCheck(obj.work,false)
+ if(obj.rest!=null)ok(num(obj.rest))
+ return obj
+}
+function applyData(data,cloudMeta){
+ let incoming=validated(data)
+ localStorage.forgePrevious=JSON.stringify(d)
+ if(!cloudMeta)setMeta({...meta(),dirty:true})
+ localStorage.forge=JSON.stringify(incoming);d=incoming
+ if(cloudMeta)setMeta(cloudMeta)
+ if(d.work)({mode,mins,parts,knee,tired}=d.work)
+ conflict=null;showStatus();go('首頁')
+ if(!cloudMeta)queueSync()
+}
+async function importData(input){
+ let file=input.files[0];if(!file||busy)return
+ try{
+ if(file.size>4500000)throw Error()
+ let next=validated(JSON.parse(await file.text()))
+ if(confirm('匯入 '+next.logs.length+' 筆訓練、'+next.weights.length+' 筆體重，取代目前本機內容？原資料會先在本機保留一份。'+(auth?'登入中，變更將同步到雲端。':'')))applyData(next)
+ }catch{alert('無法匯入。請確認是 FORGE JSON 備份且裝置有足夠空間。')}
+ input.value=''
+}
+function restoreLocal(){
+ if(!busy&&confirm('回復到上次匯入或下載前的本機版本？登入中會同步此變更。'))try{applyData(JSON.parse(localStorage.forgePrevious))}catch{alert('無法回復，請檢查備份')}
+}
+function summaryOf(x){return x.logs.length+' 筆訓練、'+x.weights.length+' 筆體重'+(x.work?'，有進行中的課表':'')}
+function cloudUI(){
+ return '<section class=sync><h2>資料與同步</h2><b id=cloudStatus>'+esc(statusLine())+'</b><p id=offlineStatus>'+offlineLabel()+'</p>'+
+ (auth?'<small>'+esc(auth.email)+'</small><div class=chips>'+btn('立即同步','sync()')+btn('登出','logoutCloud()')+'</div>':
+ `<details><summary>連接 Supabase</summary><small>使用 camping 的電子信箱與密碼登入 FORGE，紀錄會存入獨立資料表。登入後會同步訓練、體重、進行中課表和偏好。照片只存本機。</small>
+ <form onsubmit="loginCloud(event)"><label>電子信箱<input required id=mail type=email autocomplete=username value="${esc(cfg?.email)}"></label>
+ <label>密碼<input required id=pass type=password autocomplete=current-password></label><button class=cta>登入並同步</button></form></details>`)+
+ (conflict?'<p>同步已暫停。請先匯出本機備份，再選擇要保留的版本。</p><p>本機 · '+summaryOf(d)+'<br>雲端 · '+summaryOf(conflict.payload)+'</p>'+btn('保留本機並上傳','resolveCloud(true)','wide')+btn('下載雲端版本','resolveCloud(false)','wide'):'')+
+ '<hr><div class=chips>'+btn('匯出 JSON','backup()')+'<label class=upload>匯入 JSON<input hidden type=file accept=".json,application/json" onchange="importData(this)"></label>'+(localStorage.forgePrevious?btn('回復上一份本機資料','restoreLocal()'):'')+'</div><small>照片與登入憑證不會寫入 JSON。請使用私人裝置。</small></section>'
+}
+async function api(path,verb='GET',body,token){
+ const headers={apikey:cfg.key,'Content-Type':'application/json'}
+ if(token)headers.Authorization='Bearer '+token
+ if(verb==='POST'||verb==='PATCH')headers.Prefer='return=representation'
+ let ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),16000)
+ try{
+ let res=await fetch(cfg.url+path,{method:verb,headers,body:body?JSON.stringify(body):undefined,signal:ctl.signal,redirect:'error',cache:'no-store'})
+ if(!res.ok)throw Error(String(res.status))
+ return res.status===204?null:await res.json()
+ }finally{clearTimeout(to)}
+}
+function sessionToken(a){
+ if(!a.access_token||!a.user?.id||!a.refresh_token)throw Error('401')
+ return {token:a.access_token,refresh:a.refresh_token,id:a.user.id,email:a.user.email,until:now()+1000*(a.expires_in||3600)}
+}
+async function loginCloud(e){
+ e.preventDefault();if(busy)return
+ let url=projectURL,key=publicKey,email=$('#mail').value.trim()
+ cfg={url,key,email};busy=true;showStatus('正在登入…')
+ try{
+ let a=sessionToken(await api('/auth/v1/token?grant_type=password','POST',{email,password:$('#pass').value}))
+ let owner=url+'|'+a.id
+ if(meta().owner&&meta().owner!==owner){showStatus('此裝置已綁定其他帳號，請使用原帳號。');return}
+ localStorage.forgeLink=JSON.stringify(cfg);localStorage.forgeSession=JSON.stringify(a);auth=a
+ setMeta({...meta(),owner});showStatus()
+ }catch{showStatus('登入失敗，請確認專案設定、電子信箱及密碼。')}
+ finally{busy=false;if(auth){render();sync()}}
+}
+function logoutCloud(){
+ if(busy)return
+ clearTimeout(pushTimer);let old=auth;auth=null;conflict=null;delete localStorage.forgeSession
+ if(old)api('/auth/v1/logout?scope=local','POST',null,old.token).catch(()=>{})
+ showStatus('已在本機登出，紀錄仍留在此裝置');render()
+}
+
+function stable(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(i=>[i,v[i]])):v)}
+function resolveCloud(local){
+ if(!conflict||busy)return
+ if(!confirm(local?'確定以本機版本覆蓋目前雲端版本？':'確定以雲端版本替換本機？會先保留一份本機備份。'))return
+ let rev=conflict.revision
+ if(local){conflict=null;setMeta({...meta(),rev,dirty:true});sync()}
+ else try{applyData(conflict.payload,{owner:meta().owner,rev,dirty:false,when:now()})}catch{alert('無法套用雲端版本')}
+}
+async function sync(){
+ if(!auth||busy||conflict)return
+ if(navigator.onLine===false){showStatus('目前離線，已保留本機紀錄');return}
+ busy=true;showStatus()
+ try{
+ if(now()+60000>auth.until){
+ let fresh=sessionToken(await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:auth.refresh}))
+ if(fresh.id!==auth.id)throw Error('401')
+ auth=fresh;localStorage.forgeSession=JSON.stringify(auth)
+ }
+ let base='/rest/v1/forge_snapshots',where='?user_id=eq.'+encodeURIComponent(auth.id)
+ let rows=await api(base+where+'&select=revision,payload','GET',null,auth.token)
+ let remote=rows[0],m=meta(),snap=JSON.stringify(d),stamp=()=>({...m,dirty:false,when:now()})
+ if(remote){
+ let incoming=validated(remote.payload)
+ if(remote.revision!==m.rev){
+ if(m.dirty||(!m.rev&&!!localStorage.forge)||d.work){
+ if(stable(incoming)!==stable(d)){conflict={...remote,payload:incoming};return}
+ }
+ applyData(incoming,{...stamp(),rev:remote.revision});return
+ }
+ if(!m.dirty){setMeta(stamp());return}
+ }else if(m.rev)throw Error('missing')
+ let rev=(m.rev||0)+1,body={revision:rev,payload:JSON.parse(snap)}
+ let out=remote?await api(base+where+'&revision=eq.'+m.rev,'PATCH',body,auth.token):await api(base,'POST',{...body,user_id:auth.id},auth.token)
+ if(out?.[0]?.revision!==rev)throw Error('409')
+ let changed=JSON.stringify(d)!==snap
+ setMeta({...stamp(),rev,dirty:changed});if(changed)queueSync()
+ }catch(e){
+ if(['400','401'].includes(e.message)){auth=null;delete localStorage.forgeSession;notice='登入失效或設定有誤，請重新登入'}
+ else if(e.message==='409'){notice='雲端已有更新，正在重新比對';queueSync(1800)}
+ else if(e.message==='404'||e.message==='403')notice='請確認已建立資料表與個人存取權限'
+ else notice='同步未完成，本機紀錄已保留。可稍後重試。'
+ }finally{busy=false;showStatus(notice);if(page==='個人'&&(conflict||!auth))render()}
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('offline',()=>showStatus('離線 · 紀錄暫存本機'))
+ window.addEventListener('online',()=>{showStatus();queueSync(50)})
+ window.addEventListener('focus',()=>queueSync(400))
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueSync(100)})
+ window.addEventListener('storage',e=>{if(e.key==='forge'||e.key==='forgeSession')location.reload()})
+ setInterval(()=>{if(!document.hidden&&!busy&&auth&&!conflict)sync()},90000)
+ queueSync(250)
+}
+async function cacheApp(){
+ if(!('serviceWorker'in navigator)||!['https:'].includes(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname))return
+ try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready
+ const cache=await caches.open('forge-v140');offlineReady=!!(await cache.match('./'));showStatus(notice)
+ }catch{offlineReady=false;showStatus(notice)}
+}
+
+render();if(typeof window!=='undefined')cacheApp()
+</script></html>
